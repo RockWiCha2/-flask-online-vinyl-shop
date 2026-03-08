@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Basket</title>
+</head>
+<body>
+
+<h1>Your Basket</h1>
+
+{% if items %}
+    <ul>
+    {% for item in items %}
+        <li>
+            {{ item.product.name }}  
+            Quantity: {{ item.quantity }}  
+            Subtotal: £{{ "%.2f"|format(item.subtotal) }}
+    
+            <a href="{{ url_for('removeFromBasket', productId=item.product.id) }}">
+                Remove
+            </a>
+        </li>
+    {% endfor %}
+    </ul>
+
+    <h3>Total: £{{ "%.2f"|format(total) }}</h3>
+    <p>
+        <a href="{{ url_for('clearBasket') }}">Clear Basket</a>
+    </p>
+{% else %}
+    <p>Your basket is empty.</p>
+{% endif %}
+
+<p><a href="{{ url_for('galleryPage') }}">Continue Shopping</a></p>
+
+</body>
+</html>
