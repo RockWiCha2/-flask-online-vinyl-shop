@@ -1,0 +1,17 @@
+<h1>Checkout</h1>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+
+    <p>
+        {{ form.name.label }}<br>
+        {{ form.name() }}
+    </p>
+
+    <p>
+        {{ form.card_number.label }}<br>
+        {{ form.card_number() }}
+    </p>
+
+    <p>{{ form.submit() }}</p>
+</form>
