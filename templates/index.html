@@ -1,34 +1,51 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Vinyl Shop</title>
+    <meta charset="UTF-8">
+    <title>Shop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
-    <h1>Vinyl For Sale:</h1>
-    <p><a href="{{ url_for('basketPage') }}">View Basket</a></p>
-    <ul>
-        {% for product in products %}
-            <li>
-                <!-- Product image -->
-                <img src="{{ url_for('static', filename=product.image) }}" width="150">
 
-                <!-- Product name links to individual page -->
-                <p>
-                    <strong>
-                        <a href="{{ url_for('singleProductPage', productId=product['id']) }}">
-                            {{ product.name }}
-                        </a>
-                    </strong> - {{ product.price }}
-                </p>
+<!-- NAVBAR -->
+<nav class="navbar">
+    <h1 class="logo">EcoShop</h1>
+    <div>
+        <a href="{{ url_for('galleryPage') }}">Home</a>
+        <a href="{{ url_for('basketPage') }}">Basket</a>
+    </div>
+</nav>
 
-                <!-- Indented description -->
-                <div style="margin-left: 20px;">
-                    {{ product.description }}
-                </div>
-            </li>
-            <br>
-        {% endfor %}
-    </ul>
+<!-- PAGE TITLE -->
+<header class="header">
+    <h2>Browse Products</h2>
+</header>
+
+<!-- PRODUCT GRID -->
+<div class="product-grid">
+
+    {% for product in products %}
+    <div class="product-card">
+
+        <img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}">
+
+        <h3>{{ product.name }}</h3>
+
+        <p class="price">£{{ product.price }}</p>
+
+        <p class="impact">Impact: {{ product.impact }}</p>
+
+        <div class="buttons">
+            <a href="{{ url_for('singleProductPage', productId=product.id) }}" class="btn">
+                View
+            </a>
+        </div>
+
+    </div>
+    {% endfor %}
+
+</div>
 
 </body>
 </html>
