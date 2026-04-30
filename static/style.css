@@ -432,3 +432,63 @@ body {
         padding: 25px;
     }
 }
+
+/* AJAX HOVER PREVIEW */
+.hover-preview {
+    position: absolute;
+    width: 320px;
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    z-index: 9999;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+
+.hover-preview.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.hover-preview img {
+    width: 70%;
+    display: block;
+    margin: 12px auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.preview-content {
+    padding: 18px;
+}
+
+.preview-content h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 22px;
+}
+
+#preview-price {
+    color: #e67e22;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+#preview-artist,
+#preview-genre,
+#preview-impact {
+    color: #b3b3b3;
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+#preview-description {
+    margin-top: 15px;
+    color: #d0d0d0;
+    line-height: 1.5;
+    font-size: 14px;
+}

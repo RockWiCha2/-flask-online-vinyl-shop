@@ -6,7 +6,8 @@ from flask import (
     redirect,
     url_for,
     request,
-    flash
+    flash,
+    jsonify
 )
 from flask_wtf import FlaskForm
 from wtforms import IntegerField, SubmitField, StringField
@@ -111,6 +112,29 @@ def galleryPage():
         genres=genres
     )
 
+@app.route('/product-preview/<int:productId>')
+def productPreview(productId):
+    conn = get_db_connection()
+
+    product = conn.execute(
+        'SELECT * FROM products WHERE id = ?',
+        (productId,)
+    ).fetchone()
+
+    conn.close()
+
+    if product is None:
+        return jsonify({'error': 'Product not found'}), 404
+
+    return jsonify({
+        'name': product['name'],
+        'price': product['price'],
+        'description': product['description'],
+        'impact': product['impact'],
+        'artist': product['artist'],
+        'genre': product['genre'],
+        'image': product['image']
+    })
 
 @app.route('/SingleProduct/<int:productId>')
 def singleProductPage(productId):

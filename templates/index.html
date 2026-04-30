@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <title>Needle & Groove</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
@@ -21,60 +23,73 @@
 <!-- HERO -->
 <section class="hero">
     <h2>Rare Vinyl. Timeless Sound.</h2>
+
     <p>
         Explore classic records, modern pressings, and collector favourites.
     </p>
 
+    <!-- FILTERS -->
     <form method="GET" class="filter-form">
 
-        <select name="sort" class="sort-select" onchange="this.form.submit()">
-            <option value="name" {% if currentSort == 'name' %}selected{% endif %}>
+        <!-- SORT -->
+        <select name="sort"
+                class="sort-select"
+                onchange="this.form.submit()">
+
+            <option value="name"
+                {% if currentSort == 'name' %}selected{% endif %}>
                 Sort by Name
             </option>
-  
-            <option value="price_low" {% if currentSort == 'price_low' %}selected{% endif %}>
+
+            <option value="price_low"
+                {% if currentSort == 'price_low' %}selected{% endif %}>
                 Price: Low to High
             </option>
-  
-            <option value="price_high" {% if currentSort == 'price_high' %}selected{% endif %}>
+
+            <option value="price_high"
+                {% if currentSort == 'price_high' %}selected{% endif %}>
                 Price: High to Low
             </option>
-  
-            <option value="impact" {% if currentSort == 'impact' %}selected{% endif %}>
+
+            <option value="impact"
+                {% if currentSort == 'impact' %}selected{% endif %}>
                 Environmental Impact
             </option>
+
         </select>
-  
+
+        <!-- ARTIST FILTER -->
         <select name="artist"
                 class="sort-select"
                 onchange="this.form.submit()">
-  
+
             <option value="">All Artists</option>
-  
+
             {% for artist in artists %}
             <option value="{{ artist.artist }}"
                 {% if currentArtist == artist.artist %}selected{% endif %}>
                 {{ artist.artist }}
             </option>
             {% endfor %}
-  
+
         </select>
-  
+
+        <!-- GENRE FILTER -->
         <select name="genre"
                 class="sort-select"
                 onchange="this.form.submit()">
-  
+
             <option value="">All Genres</option>
-  
+
             {% for genre in genres %}
             <option value="{{ genre.genre }}"
                 {% if currentGenre == genre.genre %}selected{% endif %}>
                 {{ genre.genre }}
             </option>
             {% endfor %}
-  
+
         </select>
-  
+
     </form>
 </section>
 
@@ -82,21 +97,26 @@
 <div class="product-grid">
 
     {% for product in products %}
-    <div class="product-card">
+    <div class="product-card"
+         data-product-id="{{ product.id }}">
 
+        <!-- IMAGE -->
         <img src="{{ url_for('static', filename='images/' + product.image) }}"
              alt="{{ product.name }}">
 
+        <!-- PRODUCT INFO -->
         <div class="product-info">
 
             <h3>{{ product.name }}</h3>
 
-            <p class="price">£{{ product.price }}</p>
+            <p class="price">
+                £{{ product.price }}
+            </p>
 
             <p class="impact">
                 Environmental Impact: {{ product.impact }}
             </p>
-  
+
             <p class="description">
                 {{ product.description[:120] }}...
             </p>
@@ -112,6 +132,101 @@
     {% endfor %}
 
 </div>
+
+<!-- AJAX HOVER PREVIEW -->
+<div id="hover-preview" class="hover-preview hidden">
+
+    <img id="preview-image"
+         src=""
+         alt="Preview Image">
+
+    <div class="preview-content">
+
+        <h3 id="preview-name"></h3>
+
+        <p id="preview-price"></p>
+
+        <p id="preview-artist"></p>
+
+        <p id="preview-genre"></p>
+
+        <p id="preview-impact"></p>
+
+        <p id="preview-description"></p>
+
+    </div>
+
+</div>
+
+<!-- AJAX SCRIPT -->
+<script>
+
+const productCards = document.querySelectorAll('.product-card');
+
+const hoverPreview = document.getElementById('hover-preview');
+
+const previewImage = document.getElementById('preview-image');
+const previewName = document.getElementById('preview-name');
+const previewPrice = document.getElementById('preview-price');
+const previewArtist = document.getElementById('preview-artist');
+const previewGenre = document.getElementById('preview-genre');
+const previewImpact = document.getElementById('preview-impact');
+const previewDescription = document.getElementById('preview-description');
+
+productCards.forEach(card => {
+
+    card.addEventListener('mouseenter', async () => {
+
+        const productId = card.dataset.productId;
+
+        try {
+
+            const response = await fetch(`/product-preview/${productId}`);
+
+            const data = await response.json();
+
+            previewImage.src = `/static/images/${data.image}`;
+
+            previewName.textContent = data.name;
+
+            previewPrice.textContent = `£${data.price}`;
+
+            previewArtist.textContent = `Artist: ${data.artist}`;
+
+            previewGenre.textContent = `Genre: ${data.genre}`;
+
+            previewImpact.textContent =
+                `Environmental Impact: ${data.impact}`;
+
+            previewDescription.textContent = data.description;
+
+            hoverPreview.classList.remove('hidden');
+
+        } catch (error) {
+
+            console.error('Preview failed:', error);
+
+        }
+
+    });
+
+    card.addEventListener('mousemove', (event) => {
+
+        hoverPreview.style.left = `${event.pageX + 20}px`;
+
+        hoverPreview.style.top = `${event.pageY + 20}px`;
+
+    });
+
+    card.addEventListener('mouseleave', () => {
+
+        hoverPreview.classList.add('hidden');
+
+    });
+
+});
+
+</script>
 
 </body>
 </html>
