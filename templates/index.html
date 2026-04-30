@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Shop</title>
+    <title>Needle & Groove</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
@@ -10,17 +10,21 @@
 
 <!-- NAVBAR -->
 <nav class="navbar">
-    <h1 class="logo">EcoShop</h1>
-    <div>
-        <a href="{{ url_for('galleryPage') }}">Home</a>
+    <h1 class="logo">Needle & Groove</h1>
+
+    <div class="nav-links">
+        <a href="{{ url_for('galleryPage') }}">Browse</a>
         <a href="{{ url_for('basketPage') }}">Basket</a>
     </div>
 </nav>
 
-<!-- PAGE TITLE -->
-<header class="header">
-    <h2>Browse Products</h2>
-</header>
+<!-- HERO -->
+<section class="hero">
+    <h2>Rare Vinyl. Timeless Sound.</h2>
+    <p>
+        Explore classic records, modern pressings, and collector favourites.
+    </p>
+</section>
 
 <!-- PRODUCT GRID -->
 <div class="product-grid">
@@ -28,18 +32,24 @@
     {% for product in products %}
     <div class="product-card">
 
-        <img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}">
+        <img src="{{ url_for('static', filename='images/' + product.image) }}"
+             alt="{{ product.name }}">
 
-        <h3>{{ product.name }}</h3>
+        <div class="product-info">
 
-        <p class="price">£{{ product.price }}</p>
+            <h3>{{ product.name }}</h3>
 
-        <p class="impact">Impact: {{ product.impact }}</p>
+            <p class="price">£{{ product.price }}</p>
 
-        <div class="buttons">
-            <a href="{{ url_for('singleProductPage', productId=product.id) }}" class="btn">
-                View
+            <p class="description">
+                {{ product.description[:120] }}...
+            </p>
+
+            <a href="{{ url_for('singleProductPage', productId=product.id) }}"
+               class="btn">
+                View Record
             </a>
+
         </div>
 
     </div>

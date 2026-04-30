@@ -1,32 +1,70 @@
-<!-- templates/SingleProduct.html -->
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ product.name }} | Needle & Groove</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
 <body>
-	<!-- Product Details -->
-	<img src="{{ url_for('static', filename=product.image) }}" width="150">
-	<h1>{{ product.name }}</h1>
-	<p>Price: {{ product.price }}</p>
-	<p>{{ product.description }}</p>
 
-	<!-- Add to Basket -->
-	<form method="POST" action="{{ url_for('addToBasket', productId=productId) }}">
-		{{ form.hidden_tag() }}
+<!-- NAVBAR -->
+<nav class="navbar">
+    <h1 class="logo">Needle & Groove</h1>
 
-		<p>
-			{{ form.quantity.label }}
-			{{ form.quantity(type="number", min="1", max="99", value="1") }}
-		</p>
+    <div class="nav-links">
+        <a href="{{ url_for('galleryPage') }}">Browse</a>
+        <a href="{{ url_for('basketPage') }}">Basket</a>
+    </div>
+</nav>
 
-		<p>{{ form.submit() }}</p>
+<!-- PRODUCT SECTION -->
+<div class="single-product-container">
 
-		{% if form.quantity.errors %}
-			<ul>
-				{% for error in form.quantity.errors %}
-					<li>{{ error }}</li>
-				{% endfor %}
-			</ul>
-		{% endif %}
-	</form>
+    <!-- IMAGE -->
+    <div class="single-product-image">
+        <img src="{{ url_for('static', filename='images/' + product.image) }}"
+             alt="{{ product.name }}">
+    </div>
+
+    <!-- DETAILS -->
+    <div class="single-product-details">
+
+        <h2>{{ product.name }}</h2>
+
+        <p class="single-product-price">
+            £{{ product.price }}
+        </p>
+
+        <p class="single-product-description">
+            {{ product.description }}
+        </p>
+
+        <!-- ADD TO BASKET -->
+        <form method="POST"
+              action="{{ url_for('addToBasket', productId=product.id) }}">
+
+            {{ form.hidden_tag() }}
+
+            <div class="quantity-input">
+                {{ form.quantity.label }}<br>
+                {{ form.quantity(value=1) }}
+            </div>
+
+            {{ form.submit(class="btn") }}
+
+        </form>
+
+        <a href="{{ url_for('galleryPage') }}"
+           class="back-link">
+            ← Back to Browse
+        </a>
+
+    </div>
+
+</div>
+
 </body>
 </html>

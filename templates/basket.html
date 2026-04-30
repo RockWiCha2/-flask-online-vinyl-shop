@@ -1,38 +1,90 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Your Basket</title>
+    <meta charset="UTF-8">
+    <title>Basket | Needle & Groove</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
 
-<h1>Your Basket</h1>
+<!-- NAVBAR -->
+<nav class="navbar">
+    <h1 class="logo">Needle & Groove</h1>
 
-{% if items %}
-    <ul>
-    {% for item in items %}
-        <li>
-            {{ item.product.name }}  
-            Quantity: {{ item.quantity }}  
-            Subtotal: £{{ "%.2f"|format(item.subtotal) }}
-    
-            <a href="{{ url_for('removeFromBasket', productId=item.product.id) }}">
+    <div class="nav-links">
+        <a href="{{ url_for('galleryPage') }}">Browse</a>
+        <a href="{{ url_for('basketPage') }}">Basket</a>
+    </div>
+</nav>
+
+<!-- PAGE TITLE -->
+<section class="hero">
+    <h2>Your Basket</h2>
+    <p>Your selected vinyl records</p>
+</section>
+
+<!-- BASKET -->
+<div class="basket-container">
+
+    {% if items %}
+
+        {% for item in items %}
+        <div class="basket-item">
+
+            <img src="{{ url_for('static', filename='images/' + item.product.image) }}"
+                 alt="{{ item.product.name }}">
+
+            <div class="basket-item-info">
+                <h3>{{ item.product.name }}</h3>
+
+                <p>Quantity: {{ item.quantity }}</p>
+
+                <p class="basket-price">
+                    £{{ '%.2f'|format(item.subtotal) }}
+                </p>
+                <a href="{{ url_for('singleProductPage', productId=item.product.id) }}"
+                    class="view-product-btn">
+                    View Record
+                </a>
+            </div>
+
+            <a href="{{ url_for('removeFromBasket', productId=item.product.id) }}"
+               class="remove-btn">
                 Remove
             </a>
-        </li>
-    {% endfor %}
-    </ul>
 
-    <h3>Total: £{{ "%.2f"|format(total) }}</h3>
-    <p>
-        <a href="{{ url_for('clearBasket') }}">Clear Basket</a>
-    </p>
-{% else %}
-    <p>Your basket is empty.</p>
-{% endif %}
+        </div>
+        {% endfor %}
 
-<p><a href="{{ url_for('galleryPage') }}">Continue Shopping</a></p>
+        <div class="basket-summary">
+            <h3>Total: £{{ '%.2f'|format(total) }}</h3>
 
-<p><a href="{{ url_for('checkoutPage') }}"><button>Proceed to Checkout</button></a></p>
+            <div class="basket-buttons">
+                <a href="{{ url_for('checkoutPage') }}" class="btn">
+                    Proceed to Checkout
+                </a>
+
+                <a href="{{ url_for('clearBasket') }}" class="clear-btn">
+                    Clear Basket
+                </a>
+            </div>
+        </div>
+
+    {% else %}
+
+        <div class="empty-basket">
+            <h3>Your basket is empty</h3>
+            <a href="{{ url_for('galleryPage') }}" class="btn">
+                Browse Records
+            </a>
+        </div>
+
+    {% endif %}
+
+</div>
 
 </body>
 </html>
