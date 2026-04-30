@@ -52,11 +52,64 @@ class CheckoutForm(FlaskForm):
 
 # ROUTES 
 @app.route('/')
+@app.route('/')
 def galleryPage():
+    sort = request.args.get('sort', 'name')
+    artist = request.args.get('artist', '')
+    genre = request.args.get('genre', '')
+
+    allowedSorts = {
+        'name': 'name ASC',
+        'price_low': 'price ASC',
+        'price_high': 'price DESC',
+        'impact': 'impact ASC'
+    }
+
+    orderBy = allowedSorts.get(sort, 'name ASC')
+
     conn = get_db_connection()
-    products = conn.execute('SELECT * FROM products').fetchall()
+
+    query = "SELECT * FROM products WHERE 1=1"
+    params = []
+
+    if artist:
+        query += " AND artist = ?"
+        params.append(artist)
+
+    if genre:
+        query += " AND genre = ?"
+        params.append(genre)
+
+    query += f" ORDER BY {orderBy}"
+
+    products = conn.execute(query, params).fetchall()
+
+    artists = conn.execute(
+        "SELECT DISTINCT artist FROM products ORDER BY artist ASC"
+    ).fetchall()
+
+    genresQuery = "SELECT DISTINCT genre FROM products WHERE 1=1"
+    genreParams = []
+
+    if artist:
+        genresQuery += " AND artist = ?"
+        genreParams.append(artist)
+
+    genresQuery += " ORDER BY genre ASC"
+
+    genres = conn.execute(genresQuery, genreParams).fetchall()
+
     conn.close()
-    return render_template('index.html', products=products)
+
+    return render_template(
+        'index.html',
+        products=products,
+        currentSort=sort,
+        currentArtist=artist,
+        currentGenre=genre,
+        artists=artists,
+        genres=genres
+    )
 
 
 @app.route('/SingleProduct/<int:productId>')

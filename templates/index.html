@@ -24,6 +24,58 @@
     <p>
         Explore classic records, modern pressings, and collector favourites.
     </p>
+
+    <form method="GET" class="filter-form">
+
+        <select name="sort" class="sort-select" onchange="this.form.submit()">
+            <option value="name" {% if currentSort == 'name' %}selected{% endif %}>
+                Sort by Name
+            </option>
+  
+            <option value="price_low" {% if currentSort == 'price_low' %}selected{% endif %}>
+                Price: Low to High
+            </option>
+  
+            <option value="price_high" {% if currentSort == 'price_high' %}selected{% endif %}>
+                Price: High to Low
+            </option>
+  
+            <option value="impact" {% if currentSort == 'impact' %}selected{% endif %}>
+                Environmental Impact
+            </option>
+        </select>
+  
+        <select name="artist"
+                class="sort-select"
+                onchange="this.form.submit()">
+  
+            <option value="">All Artists</option>
+  
+            {% for artist in artists %}
+            <option value="{{ artist.artist }}"
+                {% if currentArtist == artist.artist %}selected{% endif %}>
+                {{ artist.artist }}
+            </option>
+            {% endfor %}
+  
+        </select>
+  
+        <select name="genre"
+                class="sort-select"
+                onchange="this.form.submit()">
+  
+            <option value="">All Genres</option>
+  
+            {% for genre in genres %}
+            <option value="{{ genre.genre }}"
+                {% if currentGenre == genre.genre %}selected{% endif %}>
+                {{ genre.genre }}
+            </option>
+            {% endfor %}
+  
+        </select>
+  
+    </form>
 </section>
 
 <!-- PRODUCT GRID -->
@@ -41,6 +93,10 @@
 
             <p class="price">£{{ product.price }}</p>
 
+            <p class="impact">
+                Environmental Impact: {{ product.impact }}
+            </p>
+  
             <p class="description">
                 {{ product.description[:120] }}...
             </p>
