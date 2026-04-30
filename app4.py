@@ -85,8 +85,18 @@ def galleryPage():
 
     products = conn.execute(query, params).fetchall()
 
+    artistsQuery = "SELECT DISTINCT artist FROM products WHERE 1=1"
+    artistParams = []
+
+    if genre:
+        artistsQuery += " AND genre = ?"
+        artistParams.append(genre)
+
+    artistsQuery += " ORDER BY artist ASC"
+
     artists = conn.execute(
-        "SELECT DISTINCT artist FROM products ORDER BY artist ASC"
+        artistsQuery,
+        artistParams
     ).fetchall()
 
     genresQuery = "SELECT DISTINCT genre FROM products WHERE 1=1"
