@@ -492,3 +492,47 @@ body {
     line-height: 1.5;
     font-size: 14px;
 }
+
+/* SUCCESS PAGE */
+.success-container {
+    min-height: calc(100vh - 90px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.success-card {
+    background-color: #1e1e1e;
+    padding: 50px;
+    border-radius: 18px;
+    text-align: center;
+    max-width: 600px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.success-icon {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    background-color: #e67e22;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 42px;
+    font-weight: bold;
+}
+
+.success-card h1 {
+    margin-bottom: 20px;
+    font-size: 42px;
+}
+
+.success-card p {
+    color: #b3b3b3;
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
